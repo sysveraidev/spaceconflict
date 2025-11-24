@@ -1,0 +1,11 @@
+plugins {
+    id "application"
+}
+
+application {
+    mainClass = "com.spaceconflict.server.SpaceConflictServer"
+}
+
+dependencies {
+    implementation(project(":shared"))
+}

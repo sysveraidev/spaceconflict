@@ -1,0 +1,17 @@
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/Vector2D.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/GameConfig.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/MessageType.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/Ping.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/StateSnapshot.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/JoinRequest.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/Disconnect.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/PlayerState.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/NetworkMessage.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/ProjectileState.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/Pong.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/JoinAccepted.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/InputUpdate.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/AsteroidState.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/JoinRejected.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/model/GameState.java
+/home/syve/projects/spaceconflictjava/shared/src/main/java/com/spaceconflict/shared/net/MessageSerializer.java

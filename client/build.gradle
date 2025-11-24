@@ -1,0 +1,75 @@
+plugins {
+    id "application"
+}
+
+def javafxVersion = "21.0.2"
+def os = org.gradle.internal.os.OperatingSystem.current()
+def javafxPlatform = os.isWindows() ? "win" : (os.isMacOsX() ? "mac" : "linux")
+// Allow either JAVAFX_HOME or (common typo) JAVAFXH_HOME, plus -PjavafxHome override.
+def javafxHome = System.getenv("JAVAFX_HOME")
+if (!javafxHome) {
+    javafxHome = System.getenv("JAVAFXH_HOME")
+}
+if (!javafxHome && project.hasProperty("javafxHome")) {
+    javafxHome = project.property("javafxHome")
+}
+def useLocalJavafx = javafxHome != null && file(javafxHome).exists()
+
+repositories {
+    // Resolution fallbacks: Maven Central, Gluon (hosts JavaFX), and local cache.
+    mavenLocal()
+    mavenCentral()
+    maven { url = uri("https://repo1.maven.org/maven2") }
+    maven { url = uri("https://plugins.gradle.org/m2/") }
+    maven { url = uri("https://download2.gluonhq.com/maven") }
+}
+
+application {
+    mainClass = "com.spaceconflict.client.SpaceConflictFxClient"
+}
+
+def javafxModules = ["javafx.controls", "javafx.graphics", "javafx.base", "javafx.media"]
+
+tasks.named("run") {
+    doFirst {
+        // Ensure JavaFX modules are on the module-path at runtime.
+        jvmArgs += [
+                "--module-path", configurations.runtimeClasspath.asPath,
+                "--add-modules", javafxModules.join(",")
+        ]
+    }
+}
+
+dependencies {
+    implementation(project(":shared"))
+
+    if (useLocalJavafx) {
+        // Offline fallback: point JAVAFX_HOME (or -PjavafxHome) at a JavaFX SDK directory containing /lib/javafx-*.jar
+        def jfxLibDir = file("${javafxHome}/lib")
+        if (!jfxLibDir.exists()) {
+            throw new GradleException("JAVAFX_HOME set to '${javafxHome}' but ${jfxLibDir} does not exist. Point it at a JavaFX SDK root.")
+        }
+        ["base", "controls", "graphics", "media"].each { moduleName ->
+            // Support both naming styles: javafx-base.jar (OpenJFX SDK) and javafx.base.jar (some bundled JREs).
+            def dashNamed = new File(jfxLibDir, "javafx-${moduleName}.jar")
+            def dotNamed = new File(jfxLibDir, "javafx.${moduleName}.jar")
+            def jarPath = dashNamed.exists() ? dashNamed : dotNamed
+            if (!jarPath.exists()) {
+                throw new GradleException("Missing JavaFX module '${moduleName}' in ${jfxLibDir}. Expected either ${dashNamed.name} or ${dotNamed.name}.")
+            }
+            def jar = files(jarPath)
+            implementation jar
+            runtimeOnly jar
+        }
+    } else {
+        // JavaFX modules from Maven: compile against platform-agnostic artifacts and pull natives for the host OS.
+        implementation("org.openjfx:javafx-base:${javafxVersion}")
+        implementation("org.openjfx:javafx-controls:${javafxVersion}")
+        implementation("org.openjfx:javafx-graphics:${javafxVersion}")
+        implementation("org.openjfx:javafx-media:${javafxVersion}")
+        runtimeOnly("org.openjfx:javafx-base:${javafxVersion}:${javafxPlatform}")
+        runtimeOnly("org.openjfx:javafx-controls:${javafxVersion}:${javafxPlatform}")
+        runtimeOnly("org.openjfx:javafx-graphics:${javafxVersion}:${javafxPlatform}")
+        runtimeOnly("org.openjfx:javafx-media:${javafxVersion}:${javafxPlatform}")
+    }
+}
