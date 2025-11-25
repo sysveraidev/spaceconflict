@@ -68,7 +68,7 @@ goto fail
 :execute
 @rem Setup the command line
 
-set CLASSPATH=%APP_HOME%\lib\client-0.1.0-SNAPSHOT.jar;%APP_HOME%\lib\javafx.base.jar;%APP_HOME%\lib\javafx.controls.jar;%APP_HOME%\lib\javafx.graphics.jar;%APP_HOME%\lib\shared-0.1.0-SNAPSHOT.jar
+set CLASSPATH=%APP_HOME%\lib\client-0.1.0-SNAPSHOT.jar;%APP_HOME%\lib\javafx.base.jar;%APP_HOME%\lib\javafx.controls.jar;%APP_HOME%\lib\javafx.graphics.jar;%APP_HOME%\lib\javafx.media.jar;%APP_HOME%\lib\shared-0.1.0-SNAPSHOT.jar
 
 
 @rem Execute client

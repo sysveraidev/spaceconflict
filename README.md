@@ -75,6 +75,7 @@ Gradle wrapper will be provided for consistent builds.
 - Gradle 8+ (wrapper supplied).
 - Apache Maven 3.8+ (multi-module build).
 - Optional: Docker for containerized deployment and AWS CLI tools for remote hosting.
+- JavaFX
 
 ## Building and Running
 
@@ -99,3 +100,14 @@ Initial scaffolding is in place: shared models, network message definitions, and
 ## License
 
 OpenSource MIT.
+
+## Distribution
+
+Package both apps on your dev machine with ./gradlew clean :server:distZip :client:distZip. 
+This generates self-contained zip archives (server/build/distributions/server-0.1.0-SNAPSHOT.zip and client/build/distributions/client-0.1.0-SNAPSHOT.zip) that already include launch scripts (bin/server.bat, bin/client.bat) for Windows via the Gradle Application plugin.
+
+To distribute, copy the two zips to the Windows box, unzip each somewhere convenient (e.g., C:\spaceconflict\server and C:\spaceconflict\client), and double-click or run from a terminal: server\bin\server.bat to host the game, client\bin\client.bat localhost 5000 YourName to connect (defaults: host localhost, port 5000, see README.md (lines 6-17)). 
+Ensure Java 17+ is installed (the wrapper can download dependencies, but the runtime must exist, same requirement noted in README.md (lines 79-90)).
+Alternatively, if the Windows machine has the source tree, use the wrapper directly: gradlew.bat :server:run and gradlew.bat :client:run --args="serverHost 5000 PlayerName"; the JavaFX client also accepts name/host overrides as CLI args.
+Firewall: the server listens on TCP 5000 (see default config in server/src/main/java/com/spaceconflict/server/ServerConfiguration.java (lines 7-10)), so on Windows create an inbound rule allowing TCP 5000 for the machine running server.bat.
+Outbound rules rarely need changes, but any client machines must be able to open outbound TCP 5000 to the server’s IP. If you change the port, update both the firewall rule and the CLI args.
