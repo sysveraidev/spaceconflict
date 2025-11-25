@@ -3,6 +3,20 @@
 A cross-platform multiplayer game inspired by the classic Asteroids arcade title.  
 The project is organised as a multi-module Gradle build with Java-based server and client components sharing core game logic.
 
+# How to Start
+
+From project root, 
+start the server in one terminal: ./gradlew :server:run (defaults to port 5000, tick rate 60).
+
+Start the client in another terminal (defaults to localhost:5000 and a random name): ./gradlew :client:run --args="localhost 5000 YourName".
+
+Want the lightweight console client instead? ./gradlew :client:run -PmainClass=com.spaceconflict.client.SpaceConflictClient --args="localhost 5000"; 
+
+press Enter to disconnect.
+
+Requirements: Java 17+; Gradle wrapper will fetch JavaFX dependencies (or point JAVAFX_HOME to a local SDK if running offline).
+
+
 ## High-level Architecture
 
 - **Authoritative server** (`server` module) maintains the world state, processes player input, runs physics, and broadcasts state snapshots at a fixed tick rate (target 60 Hz).  
@@ -84,4 +98,4 @@ Initial scaffolding is in place: shared models, network message definitions, and
 
 ## License
 
-Pending user selection.
+OpenSource MIT.
